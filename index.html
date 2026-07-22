@@ -1,411 +1,377 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TradesDxB</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      !(function (f, b, e, v, n, t, s) {
+        if (f.fbq) return;
+        n = f.fbq = function () {
+          n.callMethod
+            ? n.callMethod.apply(n, arguments)
+            : n.queue.push(arguments);
+        };
+        if (!f._fbq) f._fbq = n;
+        n.push = n;
+        n.loaded = !0;
+        n.version = "2.0";
+        n.queue = [];
+        t = b.createElement(e);
+        t.async = !0;
+        t.src = v;
+        s = b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t, s);
+      })(
+        window,
+        document,
+        "script",
+        "https://connect.facebook.net/en_US/fbevents.js",
+      );
+      fbq("init", "1474563697809728");
+      fbq("track", "PageView");
+    </script>
+    <noscript
+      ><img
+        height="1"
+        width="1"
+        style="display: none"
+        src="https://www.facebook.com/tr?id=1474563697809728&ev=PageView&noscript=1"
+    /></noscript>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Poppins, sans-serif;
+      }
+
+      html {
+        height: 100%;
+      }
+
+      body {
+        min-height: 100vh;
+        min-height: 100dvh;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        padding: 25px 15px;
+
+        background: #020811;
+
+        overflow-x: hidden;
+        overflow-y: auto;
+
+        position: relative;
+      }
+
+      /* Background */
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: -220px;
+        right: -220px;
+        width: 520px;
+        height: 520px;
+        border-radius: 50%;
+        background: #00ff8030;
+        filter: blur(120px);
+        z-index: -2;
+      }
 
-<title>TradesDxB</title>
+      body::after {
+        content: "";
+        position: fixed;
+        bottom: -180px;
+        left: -180px;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        background: #00bfff25;
+        filter: blur(120px);
+        z-index: -2;
+      }
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+      /* Grid */
 
-<style>
+      .grid {
+        position: fixed;
+        inset: 0;
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Poppins,sans-serif;
-}
+        background:
+          linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
 
-html{
-height:100%;
-}
+        background-size: 45px 45px;
 
-body{
+        animation: gridMove 8s linear infinite;
 
-min-height:100vh;
-min-height:100dvh;
+        z-index: -3;
+      }
 
-display:flex;
-justify-content:center;
-align-items:center;
+      @keyframes gridMove {
+        from {
+          transform: translateY(0);
+        }
 
-padding:25px 15px;
+        to {
+          transform: translateY(45px);
+        }
+      }
 
-background:#020811;
+      /* Card */
 
-overflow-x:hidden;
-overflow-y:auto;
+      .container {
+        width: min(100%, 420px);
 
-position:relative;
+        padding: 32px 24px;
 
-}
+        border-radius: 28px;
 
-/* Background */
+        background: rgba(10, 18, 30, 0.9);
 
-body::before{
-content:"";
-position:fixed;
-top:-220px;
-right:-220px;
-width:520px;
-height:520px;
-border-radius:50%;
-background:#00ff8030;
-filter:blur(120px);
-z-index:-2;
-}
+        border: 1px solid rgba(255, 255, 255, 0.08);
 
-body::after{
-content:"";
-position:fixed;
-bottom:-180px;
-left:-180px;
-width:420px;
-height:420px;
-border-radius:50%;
-background:#00bfff25;
-filter:blur(120px);
-z-index:-2;
-}
+        backdrop-filter: blur(18px);
 
-/* Grid */
+        box-shadow:
+          0 20px 60px rgba(0, 255, 120, 0.12),
+          0 0 35px rgba(0, 255, 120, 0.15);
 
-.grid{
+        text-align: center;
+      }
 
-position:fixed;
-inset:0;
+      /* Heading */
 
-background:
+      .small {
+        font-size: clamp(17px, 4vw, 24px);
 
-linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+        font-weight: 700;
 
-linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+        color: #5fdcff;
 
-background-size:45px 45px;
+        margin-bottom: 10px;
+      }
 
-animation:gridMove 8s linear infinite;
+      .title {
+        font-size: clamp(34px, 8vw, 46px);
 
-z-index:-3;
+        font-weight: 800;
 
-}
+        line-height: 1.1;
 
-@keyframes gridMove{
+        background: linear-gradient(90deg, #fff, #39ff88);
 
-from{
-transform:translateY(0);
-}
+        -webkit-background-clip: text;
 
-to{
-transform:translateY(45px);
-}
+        -webkit-text-fill-color: transparent;
 
-}
+        margin-bottom: 8px;
+      }
 
-/* Card */
+      .number {
+        font-size: clamp(60px, 18vw, 90px);
 
-.container{
+        font-weight: 800;
 
-width:min(100%,420px);
+        color: #44ff99;
 
-padding:32px 24px;
+        text-shadow: 0 0 30px #00ff88;
 
-border-radius:28px;
+        margin-bottom: 18px;
+      }
 
-background:rgba(10,18,30,.90);
+      /* Button */
 
-border:1px solid rgba(255,255,255,.08);
+      .telegram {
+        display: block;
 
-backdrop-filter:blur(18px);
+        width: 100%;
 
-box-shadow:
+        padding: 16px;
 
-0 20px 60px rgba(0,255,120,.12),
+        border-radius: 50px;
 
-0 0 35px rgba(0,255,120,.15);
+        background: linear-gradient(90deg, #00b84d, #00ff88);
 
-text-align:center;
+        color: #fff;
 
-}
+        text-decoration: none;
 
-/* Heading */
+        font-size: clamp(15px, 4vw, 18px);
 
-.small{
+        font-weight: 700;
 
-font-size:clamp(17px,4vw,24px);
+        transition: 0.3s;
 
-font-weight:700;
+        box-shadow: 0 0 25px rgba(0, 255, 120, 0.35);
+      }
 
-color:#5fdcff;
+      .telegram:hover {
+        transform: translateY(-3px);
+      }
 
-margin-bottom:10px;
+      /* Logo */
 
-}
+      .logo {
+        width: 150px;
 
-.title{
+        height: 150px;
 
-font-size:clamp(34px,8vw,46px);
+        margin: 30px auto;
 
-font-weight:800;
+        border-radius: 50%;
 
-line-height:1.1;
+        overflow: hidden;
 
-background:linear-gradient(90deg,#fff,#39ff88);
+        box-shadow: 0 0 35px rgba(0, 255, 120, 0.35);
+      }
 
--webkit-background-clip:text;
+      .logo img {
+        width: 100%;
 
--webkit-text-fill-color:transparent;
+        height: 100%;
 
-margin-bottom:8px;
+        object-fit: cover;
 
-}
+        display: block;
+      }
 
-.number{
+      /* Features */
 
-font-size:clamp(60px,18vw,90px);
+      .features {
+        display: flex;
 
-font-weight:800;
+        flex-direction: column;
 
-color:#44ff99;
+        gap: 12px;
+      }
 
-text-shadow:0 0 30px #00ff88;
+      .features p {
+        font-size: clamp(15px, 4vw, 20px);
 
-margin-bottom:18px;
+        font-weight: 700;
 
-}
+        color: #ffd54a;
+      }
 
-/* Button */
+      /* Footer */
 
-.telegram{
+      .footer {
+        margin-top: 24px;
 
-display:block;
+        font-size: 14px;
 
-width:100%;
+        color: #94a8bc;
+      }
 
-padding:16px;
+      /* Mobile */
 
-border-radius:50px;
+      @media (max-width: 480px) {
+        body {
+          padding: 15px 12px;
 
-background:linear-gradient(90deg,#00b84d,#00ff88);
+          align-items: flex-start;
+        }
 
-color:#fff;
+        .container {
+          padding: 25px 18px;
 
-text-decoration:none;
+          border-radius: 22px;
 
-font-size:clamp(15px,4vw,18px);
+          margin: 15px 0;
+        }
 
-font-weight:700;
+        .logo {
+          width: 120px;
 
-transition:.3s;
+          height: 120px;
 
-box-shadow:0 0 25px rgba(0,255,120,.35);
+          margin: 22px auto;
+        }
 
-}
+        .features {
+          gap: 10px;
+        }
 
-.telegram:hover{
+        .features p {
+          font-size: 16px;
+        }
 
-transform:translateY(-3px);
+        body::before {
+          width: 300px;
+          height: 300px;
+        }
 
-}
+        body::after {
+          width: 260px;
+          height: 260px;
+        }
+      }
 
-/* Logo */
+      /* Small Phones */
 
-.logo{
+      @media (max-width: 360px) {
+        .container {
+          padding: 20px 15px;
+        }
 
-width:150px;
+        .telegram {
+          padding: 14px;
 
-height:150px;
+          font-size: 15px;
+        }
 
-margin:30px auto;
+        .logo {
+          width: 100px;
 
-border-radius:50%;
+          height: 100px;
+        }
+      }
+    </style>
+  </head>
 
-overflow:hidden;
+  <body>
+    <div class="grid"></div>
 
-box-shadow:0 0 35px rgba(0,255,120,.35);
+    <div class="container">
+      <div class="small">AI Powered Trading</div>
 
-}
+      <div class="title">TradesDxB</div>
 
-.logo img{
+      <div class="number">1</div>
 
-width:100%;
+      <a class="telegram" href="https://t.me/tradesdxbteam" target="_blank">
+        🚀 Join Our Free Telegram
+      </a>
 
-height:100%;
+      <div class="logo">
+        <img src="img.jpeg" alt="TradesDxB" />
+      </div>
 
-object-fit:cover;
+      <div class="features">
+        <p>⚡ High Accuracy Signals</p>
 
-display:block;
+        <p>📈 Smart Entry & Exit</p>
 
-}
+        <p>💰 Consistent Profits</p>
 
-/* Features */
+        <p>🚀 AI Trading Strategy</p>
+      </div>
 
-.features{
-
-display:flex;
-
-flex-direction:column;
-
-gap:12px;
-
-}
-
-.features p{
-
-font-size:clamp(15px,4vw,20px);
-
-font-weight:700;
-
-color:#ffd54a;
-
-}
-
-/* Footer */
-
-.footer{
-
-margin-top:24px;
-
-font-size:14px;
-
-color:#94a8bc;
-
-}
-
-/* Mobile */
-
-@media(max-width:480px){
-
-body{
-
-padding:15px 12px;
-
-align-items:flex-start;
-
-}
-
-.container{
-
-padding:25px 18px;
-
-border-radius:22px;
-
-margin:15px 0;
-
-}
-
-.logo{
-
-width:120px;
-
-height:120px;
-
-margin:22px auto;
-
-}
-
-.features{
-
-gap:10px;
-
-}
-
-.features p{
-
-font-size:16px;
-
-}
-
-body::before{
-
-width:300px;
-height:300px;
-
-}
-
-body::after{
-
-width:260px;
-height:260px;
-
-}
-
-}
-
-/* Small Phones */
-
-@media(max-width:360px){
-
-.container{
-
-padding:20px 15px;
-
-}
-
-.telegram{
-
-padding:14px;
-
-font-size:15px;
-
-}
-
-.logo{
-
-width:100px;
-
-height:100px;
-
-}
-
-}
-
-</style>
-</head>
-
-<body>
-
-<div class="grid"></div>
-
-<div class="container">
-
-<div class="small">
-AI Powered Trading
-</div>
-
-<div class="title">
-TradesDxB
-</div>
-
-<div class="number">
-1
-</div>
-
-<a class="telegram" href="https://t.me/tradesdxbteam" target="_blank">
-🚀 Join Our Free Telegram
-</a>
-
-<div class="logo">
-<img src="img.jpeg" alt="TradesDxB">
-</div>
-
-<div class="features">
-
-<p>⚡ High Accuracy Signals</p>
-
-<p>📈 Smart Entry & Exit</p>
-
-<p>💰 Consistent Profits</p>
-
-<p>🚀 AI Trading Strategy</p>
-
-</div>
-
-<div class="footer">
-Powered by <strong>TradesDxB</strong>
-</div>
-
-</div>
-
-</body>
+      <div class="footer">Powered by <strong>TradesDxB</strong></div>
+    </div>
+  </body>
 </html>
