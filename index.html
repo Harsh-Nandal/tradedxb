@@ -3,630 +3,409 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Trade DXB | Crypto Trading Platform, Market Analysis & Trading Education</title>
-<meta name="description" content="Trade DXB offers cryptocurrency market insights, trading education, technical analysis, and professional trading resources to help traders make informed decisions in the crypto market.">
-<meta name="keywords" content="Crypto Trading Platform, Cryptocurrency Trading, Bitcoin Trading, Ethereum Trading, Crypto Market Analysis, Crypto Trading Strategies, Digital Asset Trading, Crypto Education, Blockchain Trading, Crypto Investment, Bitcoin Market Insights, Crypto Signals, Crypto Research, Online Crypto Trading, Trade DXB">
 
-<meta property="og:title" content="Trade DXB | Crypto Trading Platform, Market Analysis & Trading Education">
-<meta property="og:description" content="Trade smarter. Invest confidently. Crypto market insights, trading education and professional strategies from Trade DXB.">
-<meta property="og:type" content="website">
+<title>TradesDxB</title>
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,4 90,27 90,73 50,96 10,73 10,27' fill='none' stroke='%2338e8a0' stroke-width='6'/%3E%3C/svg%3E">
-
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-  tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          ink: '#050b14',
-          panel: '#0a1420',
-          panel2: '#0d1a28',
-          border: '#152234',
-          mint: '#3fe9a6',
-          cyan: '#38c6f4',
-          gold: '#e8c873',
-        },
-        fontFamily: {
-          sans: ['Inter', 'system-ui', 'sans-serif'],
-        },
-      },
-    },
-  };
-</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 
 <style>
-  html { scroll-behavior: smooth; }
-  body { font-family: 'Inter', sans-serif; background-color: #050b14; }
 
-  .bg-grid {
-    background-image:
-      linear-gradient(rgba(63,233,166,0.06) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(63,233,166,0.06) 1px, transparent 1px);
-    background-size: 44px 44px;
-  }
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
 
-  .glow-text {
-    background: linear-gradient(90deg, #3fe9a6, #38c6f4);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
+html{
+height:100%;
+}
 
-  .card {
-    background: linear-gradient(180deg, #0d1a28 0%, #0a1420 100%);
-    border: 1px solid #152234;
-    transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
-  }
-  .card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(63,233,166,0.4);
-    box-shadow: 0 20px 40px -20px rgba(63,233,166,0.25);
-  }
+body{
 
-  .btn-primary {
-    background: linear-gradient(90deg, #3fe9a6, #38c6f4);
-    color: #04140f;
-  }
-  .btn-primary:hover { filter: brightness(1.08); }
+min-height:100vh;
+min-height:100dvh;
 
-  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-  .reveal.in { opacity: 1; transform: translateY(0); }
+display:flex;
+justify-content:center;
+align-items:center;
 
-  .faq-answer { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+padding:25px 15px;
 
-  .ticker-track {
-    display: flex;
-    width: max-content;
-    animation: scroll-left 28s linear infinite;
-  }
-  @keyframes scroll-left {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
+background:#020811;
 
-  .glow-blob {
-    position: absolute;
-    filter: blur(90px);
-    opacity: 0.35;
-    pointer-events: none;
-  }
+overflow-x:hidden;
+overflow-y:auto;
+
+position:relative;
+
+}
+
+/* Background */
+
+body::before{
+content:"";
+position:fixed;
+top:-220px;
+right:-220px;
+width:520px;
+height:520px;
+border-radius:50%;
+background:#00ff8030;
+filter:blur(120px);
+z-index:-2;
+}
+
+body::after{
+content:"";
+position:fixed;
+bottom:-180px;
+left:-180px;
+width:420px;
+height:420px;
+border-radius:50%;
+background:#00bfff25;
+filter:blur(120px);
+z-index:-2;
+}
+
+/* Grid */
+
+.grid{
+
+position:fixed;
+inset:0;
+
+background:
+
+linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),
+
+linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+
+background-size:45px 45px;
+
+animation:gridMove 8s linear infinite;
+
+z-index:-3;
+
+}
+
+@keyframes gridMove{
+
+from{
+transform:translateY(0);
+}
+
+to{
+transform:translateY(45px);
+}
+
+}
+
+/* Card */
+
+.container{
+
+width:min(100%,420px);
+
+padding:32px 24px;
+
+border-radius:28px;
+
+background:rgba(10,18,30,.90);
+
+border:1px solid rgba(255,255,255,.08);
+
+backdrop-filter:blur(18px);
+
+box-shadow:
+
+0 20px 60px rgba(0,255,120,.12),
+
+0 0 35px rgba(0,255,120,.15);
+
+text-align:center;
+
+}
+
+/* Heading */
+
+.small{
+
+font-size:clamp(17px,4vw,24px);
+
+font-weight:700;
+
+color:#5fdcff;
+
+margin-bottom:10px;
+
+}
+
+.title{
+
+font-size:clamp(34px,8vw,46px);
+
+font-weight:800;
+
+line-height:1.1;
+
+background:linear-gradient(90deg,#fff,#39ff88);
+
+-webkit-background-clip:text;
+
+-webkit-text-fill-color:transparent;
+
+margin-bottom:8px;
+
+}
+
+.number{
+
+font-size:clamp(60px,18vw,90px);
+
+font-weight:800;
+
+color:#44ff99;
+
+text-shadow:0 0 30px #00ff88;
+
+margin-bottom:18px;
+
+}
+
+/* Button */
+
+.telegram{
+
+display:block;
+
+width:100%;
+
+padding:16px;
+
+border-radius:50px;
+
+background:linear-gradient(90deg,#00b84d,#00ff88);
+
+color:#fff;
+
+text-decoration:none;
+
+font-size:clamp(15px,4vw,18px);
+
+font-weight:700;
+
+transition:.3s;
+
+box-shadow:0 0 25px rgba(0,255,120,.35);
+
+}
+
+.telegram:hover{
+
+transform:translateY(-3px);
+
+}
+
+/* Logo */
+
+.logo{
+
+width:150px;
+
+height:150px;
+
+margin:30px auto;
+
+border-radius:50%;
+
+overflow:hidden;
+
+box-shadow:0 0 35px rgba(0,255,120,.35);
+
+}
+
+.logo img{
+
+width:100%;
+
+height:100%;
+
+object-fit:cover;
+
+display:block;
+
+}
+
+/* Features */
+
+.features{
+
+display:flex;
+
+flex-direction:column;
+
+gap:12px;
+
+}
+
+.features p{
+
+font-size:clamp(15px,4vw,20px);
+
+font-weight:700;
+
+color:#ffd54a;
+
+}
+
+/* Footer */
+
+.footer{
+
+margin-top:24px;
+
+font-size:14px;
+
+color:#94a8bc;
+
+}
+
+/* Mobile */
+
+@media(max-width:480px){
+
+body{
+
+padding:15px 12px;
+
+align-items:flex-start;
+
+}
+
+.container{
+
+padding:25px 18px;
+
+border-radius:22px;
+
+margin:15px 0;
+
+}
+
+.logo{
+
+width:120px;
+
+height:120px;
+
+margin:22px auto;
+
+}
+
+.features{
+
+gap:10px;
+
+}
+
+.features p{
+
+font-size:16px;
+
+}
+
+body::before{
+
+width:300px;
+height:300px;
+
+}
+
+body::after{
+
+width:260px;
+height:260px;
+
+}
+
+}
+
+/* Small Phones */
+
+@media(max-width:360px){
+
+.container{
+
+padding:20px 15px;
+
+}
+
+.telegram{
+
+padding:14px;
+
+font-size:15px;
+
+}
+
+.logo{
+
+width:100px;
+
+height:100px;
+
+}
+
+}
+
 </style>
 </head>
-<body class="bg-ink text-slate-200 antialiased">
 
-<!-- NAVBAR -->
-<header class="fixed top-0 inset-x-0 z-50 border-b border-white/5 bg-ink/80 backdrop-blur-md">
-  <div class="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between h-18 py-3">
-    <a href="#top" class="flex items-center gap-2.5">
-      <svg width="38" height="38" viewBox="0 0 100 100" class="shrink-0">
-        <defs>
-          <linearGradient id="hexGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#3fe9a6"/>
-            <stop offset="55%" stop-color="#38c6f4"/>
-            <stop offset="100%" stop-color="#e8c873"/>
-          </linearGradient>
-        </defs>
-        <polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="none" stroke="url(#hexGrad)" stroke-width="6"/>
-        <polyline points="20,58 38,58 46,34 54,66 62,44 70,44 82,26" fill="none" stroke="url(#hexGrad)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        <polygon points="82,26 70,30 78,36" fill="#3fe9a6"/>
-      </svg>
-      <span class="text-xl font-extrabold tracking-tight text-white">Trade<span class="glow-text">DxB</span></span>
-    </a>
+<body>
 
-    <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-300">
-      <a href="#why" class="hover:text-white transition">Why Us</a>
-      <a href="#services" class="hover:text-white transition">Services</a>
-      <a href="#markets" class="hover:text-white transition">Markets</a>
-      <a href="#process" class="hover:text-white transition">Process</a>
-      <a href="#faq" class="hover:text-white transition">FAQ</a>
-      <a href="#contact" class="hover:text-white transition">Contact</a>
-    </nav>
+<div class="grid"></div>
 
-    <a href="#cta" class="hidden sm:inline-flex btn-primary font-bold text-sm px-5 py-2.5 rounded-full">Get Started</a>
+<div class="container">
 
-    <button id="menuBtn" class="lg:hidden text-slate-200" aria-label="Toggle menu">
-      <svg id="iconOpen" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      <svg id="iconClose" class="hidden" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-  </div>
+<div class="small">
+AI Powered Trading
+</div>
 
-  <div id="mobileMenu" class="hidden lg:hidden border-t border-white/5 bg-ink/95 px-5 py-4 space-y-3 text-sm font-medium">
-    <a href="#why" class="block py-1 text-slate-300">Why Us</a>
-    <a href="#services" class="block py-1 text-slate-300">Services</a>
-    <a href="#markets" class="block py-1 text-slate-300">Markets</a>
-    <a href="#process" class="block py-1 text-slate-300">Process</a>
-    <a href="#faq" class="block py-1 text-slate-300">FAQ</a>
-    <a href="#contact" class="block py-1 text-slate-300">Contact</a>
-    <a href="#cta" class="btn-primary inline-flex font-bold px-5 py-2.5 rounded-full mt-1">Get Started</a>
-  </div>
-</header>
+<div class="title">
+TradesDxB
+</div>
 
-<!-- HERO -->
-<section id="top" class="relative bg-grid overflow-hidden pt-40 pb-28 px-5 sm:px-8">
-  <div class="glow-blob bg-mint w-[500px] h-[500px] -top-40 -left-40"></div>
-  <div class="glow-blob bg-cyan w-[500px] h-[500px] top-20 -right-40"></div>
+<div class="number">
+1
+</div>
 
-  <div class="relative max-w-5xl mx-auto text-center">
-    <span class="inline-block text-xs font-semibold tracking-widest uppercase text-mint/90 border border-mint/30 rounded-full px-4 py-1.5 mb-6 bg-mint/5">Crypto Trading, Simplified</span>
-    <h1 class="text-4xl sm:text-6xl font-extrabold text-white leading-tight tracking-tight">
-      Trade Smarter. <span class="glow-text">Invest Confidently.</span>
-    </h1>
-    <p class="mt-6 text-lg text-slate-400 max-w-2xl mx-auto">
-      Trade DXB is your trusted destination for cryptocurrency trading insights, market analysis, and professional trading solutions — helping you navigate the crypto market with confidence, from your first trade to your most advanced strategy.
-    </p>
-    <p class="mt-3 text-slate-500 max-w-2xl mx-auto text-sm">
-      Reliable market insights, advanced trading strategies, and real-time market updates — all in one place.
-    </p>
-    <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-      <a href="#cta" class="btn-primary font-bold px-8 py-4 rounded-full shadow-lg shadow-mint/10">Get Started Today</a>
-      <a href="#why" class="font-semibold text-slate-300 border border-white/10 px-8 py-4 rounded-full hover:border-white/30 transition">Learn More</a>
-    </div>
-  </div>
+<a class="telegram" href="https://t.me/TradesDxB" target="_blank">
+🚀 Join Our Free Telegram
+</a>
 
-  <!-- ticker -->
-  <div class="relative mt-20 max-w-6xl mx-auto overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
-    <div class="ticker-track gap-10 text-slate-500 text-sm font-semibold">
-      <span class="flex gap-10" id="tickerBase">
-        <span>BTC · Bitcoin</span><span>ETH · Ethereum</span><span>SOL · Solana</span><span>XRP</span><span>BNB</span><span>ADA · Cardano</span><span>DOGE · Dogecoin</span><span>POL · Polygon</span><span>AVAX · Avalanche</span>
-      </span>
-      <span class="flex gap-10" aria-hidden="true">
-        <span>BTC · Bitcoin</span><span>ETH · Ethereum</span><span>SOL · Solana</span><span>XRP</span><span>BNB</span><span>ADA · Cardano</span><span>DOGE · Dogecoin</span><span>POL · Polygon</span><span>AVAX · Avalanche</span>
-      </span>
-    </div>
-  </div>
-</section>
+<div class="logo">
+<img src="img.jpeg" alt="TradesDxB">
+</div>
 
-<!-- WHY CHOOSE -->
-<section id="why" class="py-24 px-5 sm:px-8 border-t border-white/5">
-  <div class="max-w-6xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Why Choose <span class="glow-text">Trade DXB?</span></h2>
-    </div>
+<div class="features">
 
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<p>⚡ High Accuracy Signals</p>
 
-      <div class="card reveal rounded-2xl p-7">
-        <div class="w-12 h-12 rounded-xl bg-mint/10 flex items-center justify-center mb-5">
-          <svg width="24" height="24" fill="none" stroke="#3fe9a6" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg>
-        </div>
-        <h3 class="text-lg font-bold text-white mb-2">Professional Market Analysis</h3>
-        <p class="text-slate-400 text-sm leading-relaxed">Stay informed with daily crypto market updates, technical analysis, and trend forecasts to support better trading decisions.</p>
-      </div>
+<p>📈 Smart Entry & Exit</p>
 
-      <div class="card reveal rounded-2xl p-7">
-        <div class="w-12 h-12 rounded-xl bg-cyan/10 flex items-center justify-center mb-5">
-          <svg width="24" height="24" fill="none" stroke="#38c6f4" stroke-width="2" viewBox="0 0 24 24"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></svg>
-        </div>
-        <h3 class="text-lg font-bold text-white mb-2">Advanced Trading Strategies</h3>
-        <p class="text-slate-400 text-sm leading-relaxed">Access practical trading strategies designed for different market conditions, helping you improve your approach over time.</p>
-      </div>
+<p>💰 Consistent Profits</p>
 
-      <div class="card reveal rounded-2xl p-7">
-        <div class="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center mb-5">
-          <svg width="24" height="24" fill="none" stroke="#e8c873" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg>
-        </div>
-        <h3 class="text-lg font-bold text-white mb-2">Secure & Transparent</h3>
-        <p class="text-slate-400 text-sm leading-relaxed">We focus on transparency, responsible trading practices, and providing educational resources to help you understand the market.</p>
-      </div>
+<p>🚀 AI Trading Strategy</p>
 
-      <div class="card reveal rounded-2xl p-7">
-        <div class="w-12 h-12 rounded-xl bg-mint/10 flex items-center justify-center mb-5">
-          <svg width="24" height="24" fill="none" stroke="#3fe9a6" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
-        </div>
-        <h3 class="text-lg font-bold text-white mb-2">Beginner to Advanced</h3>
-        <p class="text-slate-400 text-sm leading-relaxed">Whether you're new to crypto or an experienced trader, our resources are tailored to every stage of your journey.</p>
-      </div>
+</div>
 
-      <div class="card reveal rounded-2xl p-7">
-        <div class="w-12 h-12 rounded-xl bg-cyan/10 flex items-center justify-center mb-5">
-          <svg width="24" height="24" fill="none" stroke="#38c6f4" stroke-width="2" viewBox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
-        </div>
-        <h3 class="text-lg font-bold text-white mb-2">Real-Time Market Insights</h3>
-        <p class="text-slate-400 text-sm leading-relaxed">Monitor market movements, price trends, and major crypto events that can impact trading opportunities.</p>
-      </div>
+<div class="footer">
+Powered by <strong>TradesDxB</strong>
+</div>
 
-      <div class="card reveal rounded-2xl p-7">
-        <div class="w-12 h-12 rounded-xl bg-gold/10 flex items-center justify-center mb-5">
-          <svg width="24" height="24" fill="none" stroke="#e8c873" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
-        </div>
-        <h3 class="text-lg font-bold text-white mb-2">Dedicated Support</h3>
-        <p class="text-slate-400 text-sm leading-relaxed">Our experienced team is available to guide users with platform-related assistance and educational support.</p>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- EXPLORE -->
-<section class="py-24 px-5 sm:px-8 border-t border-white/5 bg-panel/40">
-  <div class="max-w-4xl mx-auto text-center reveal">
-    <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">Explore the <span class="glow-text">Crypto Market</span></h2>
-    <p class="text-slate-400 leading-relaxed">
-      Cryptocurrency markets operate 24/7, creating opportunities for traders worldwide. At Trade DXB, we provide valuable market intelligence, educational content, and strategic insights to help you better understand digital asset trading.
-    </p>
-    <p class="text-slate-400 leading-relaxed mt-4">
-      Our focus is on helping traders make informed decisions through research, analysis, and continuous learning.
-    </p>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section id="services" class="py-24 px-5 sm:px-8 border-t border-white/5">
-  <div class="max-w-6xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Our <span class="glow-text">Services</span></h2>
-    </div>
-
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-      <div class="reveal rounded-2xl p-7 border border-border bg-panel/60">
-        <span class="text-mint font-mono text-sm">01</span>
-        <h3 class="text-lg font-bold text-white mt-2 mb-2">Crypto Trading Guidance</h3>
-        <p class="text-slate-400 text-sm leading-relaxed">Learn trading fundamentals, risk management techniques, and market strategies.</p>
-      </div>
-      <div class="reveal rounded-2xl p-7 border border-border bg-panel/60">
-        <span class="text-cyan font-mono text-sm">02</span>
-        <h3 class="text-lg font-bold text-white mt-2 mb-2">Technical Analysis</h3>
-        <p class="text-slate-400 text-sm leading-relaxed">Understand chart patterns, indicators, support and resistance levels, and trend analysis.</p>
-      </div>
-      <div class="reveal rounded-2xl p-7 border border-border bg-panel/60">
-        <span class="text-gold font-mono text-sm">03</span>
-        <h3 class="text-lg font-bold text-white mt-2 mb-2">Market Research</h3>
-        <p class="text-slate-400 text-sm leading-relaxed">Receive regular updates on Bitcoin, Ethereum, and leading cryptocurrencies.</p>
-      </div>
-      <div class="reveal rounded-2xl p-7 border border-border bg-panel/60">
-        <span class="text-mint font-mono text-sm">04</span>
-        <h3 class="text-lg font-bold text-white mt-2 mb-2">Trading Education</h3>
-        <p class="text-slate-400 text-sm leading-relaxed">Improve your knowledge with educational resources designed for beginners and experienced traders alike.</p>
-      </div>
-      <div class="reveal rounded-2xl p-7 border border-border bg-panel/60">
-        <span class="text-cyan font-mono text-sm">05</span>
-        <h3 class="text-lg font-bold text-white mt-2 mb-2">Risk Management</h3>
-        <p class="text-slate-400 text-sm leading-relaxed">Learn responsible trading practices, capital management, and disciplined trading techniques.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- MARKETS WE COVER -->
-<section id="markets" class="py-24 px-5 sm:px-8 border-t border-white/5 bg-panel/40">
-  <div class="max-w-6xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto mb-14 reveal">
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Markets We <span class="glow-text">Cover</span></h2>
-    </div>
-    <div class="flex flex-wrap justify-center gap-4">
-      <span class="reveal px-6 py-3 rounded-full border border-border bg-panel2 text-slate-200 font-semibold text-sm">Bitcoin (BTC)</span>
-      <span class="reveal px-6 py-3 rounded-full border border-border bg-panel2 text-slate-200 font-semibold text-sm">Ethereum (ETH)</span>
-      <span class="reveal px-6 py-3 rounded-full border border-border bg-panel2 text-slate-200 font-semibold text-sm">Solana (SOL)</span>
-      <span class="reveal px-6 py-3 rounded-full border border-border bg-panel2 text-slate-200 font-semibold text-sm">XRP</span>
-      <span class="reveal px-6 py-3 rounded-full border border-border bg-panel2 text-slate-200 font-semibold text-sm">BNB</span>
-      <span class="reveal px-6 py-3 rounded-full border border-border bg-panel2 text-slate-200 font-semibold text-sm">Cardano (ADA)</span>
-      <span class="reveal px-6 py-3 rounded-full border border-border bg-panel2 text-slate-200 font-semibold text-sm">Dogecoin (DOGE)</span>
-      <span class="reveal px-6 py-3 rounded-full border border-border bg-panel2 text-slate-200 font-semibold text-sm">Polygon (POL)</span>
-      <span class="reveal px-6 py-3 rounded-full border border-border bg-panel2 text-slate-200 font-semibold text-sm">Avalanche (AVAX)</span>
-      <span class="reveal px-6 py-3 rounded-full border border-mint/30 bg-mint/5 text-mint font-semibold text-sm">+ Other Leading Digital Assets</span>
-    </div>
-  </div>
-</section>
-
-<!-- WHO CAN BENEFIT -->
-<section class="py-24 px-5 sm:px-8 border-t border-white/5">
-  <div class="max-w-6xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto mb-14 reveal">
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Who Can <span class="glow-text">Benefit?</span></h2>
-    </div>
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-      <div class="reveal card rounded-xl p-5 text-center">
-        <p class="font-semibold text-slate-200 text-sm">Beginner Crypto Traders</p>
-      </div>
-      <div class="reveal card rounded-xl p-5 text-center">
-        <p class="font-semibold text-slate-200 text-sm">Professional Traders</p>
-      </div>
-      <div class="reveal card rounded-xl p-5 text-center">
-        <p class="font-semibold text-slate-200 text-sm">Long-Term Investors</p>
-      </div>
-      <div class="reveal card rounded-xl p-5 text-center">
-        <p class="font-semibold text-slate-200 text-sm">Swing Traders</p>
-      </div>
-      <div class="reveal card rounded-xl p-5 text-center">
-        <p class="font-semibold text-slate-200 text-sm">Day Traders</p>
-      </div>
-      <div class="reveal card rounded-xl p-5 text-center">
-        <p class="font-semibold text-slate-200 text-sm">Crypto Enthusiasts</p>
-      </div>
-      <div class="reveal card rounded-xl p-5 text-center col-span-2 sm:col-span-1">
-        <p class="font-semibold text-slate-200 text-sm">Portfolio Diversification Seekers</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROCESS -->
-<section id="process" class="py-24 px-5 sm:px-8 border-t border-white/5 bg-panel/40">
-  <div class="max-w-6xl mx-auto">
-    <div class="text-center max-w-2xl mx-auto mb-16 reveal">
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Our <span class="glow-text">Process</span></h2>
-    </div>
-    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div class="reveal relative">
-        <div class="w-12 h-12 rounded-full btn-primary flex items-center justify-center font-extrabold text-lg mb-5">1</div>
-        <h3 class="text-white font-bold mb-2">Create Your Account</h3>
-        <p class="text-slate-400 text-sm">Get started with a simple registration process.</p>
-      </div>
-      <div class="reveal relative">
-        <div class="w-12 h-12 rounded-full btn-primary flex items-center justify-center font-extrabold text-lg mb-5">2</div>
-        <h3 class="text-white font-bold mb-2">Learn the Market</h3>
-        <p class="text-slate-400 text-sm">Access educational resources and market insights.</p>
-      </div>
-      <div class="reveal relative">
-        <div class="w-12 h-12 rounded-full btn-primary flex items-center justify-center font-extrabold text-lg mb-5">3</div>
-        <h3 class="text-white font-bold mb-2">Analyze Opportunities</h3>
-        <p class="text-slate-400 text-sm">Use technical and market analysis to evaluate potential trades.</p>
-      </div>
-      <div class="reveal relative">
-        <div class="w-12 h-12 rounded-full btn-primary flex items-center justify-center font-extrabold text-lg mb-5">4</div>
-        <h3 class="text-white font-bold mb-2">Trade Responsibly</h3>
-        <p class="text-slate-400 text-sm">Apply disciplined strategies and effective risk management practices.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section id="faq" class="py-24 px-5 sm:px-8 border-t border-white/5">
-  <div class="max-w-3xl mx-auto">
-    <div class="text-center mb-14 reveal">
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-white">Frequently Asked <span class="glow-text">Questions</span></h2>
-    </div>
-
-    <div class="space-y-4" id="faqList">
-      <div class="reveal faq-item card rounded-xl overflow-hidden">
-        <button class="faq-q w-full text-left px-6 py-5 flex items-center justify-between gap-4">
-          <span class="font-semibold text-white">What is cryptocurrency trading?</span>
-          <svg class="faq-icon shrink-0 transition-transform" width="18" height="18" fill="none" stroke="#3fe9a6" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        </button>
-        <div class="faq-answer px-6">
-          <p class="text-slate-400 text-sm pb-5">Cryptocurrency trading involves buying and selling digital assets based on market price movements. Like all financial markets, it involves risk.</p>
-        </div>
-      </div>
-
-      <div class="reveal faq-item card rounded-xl overflow-hidden">
-        <button class="faq-q w-full text-left px-6 py-5 flex items-center justify-between gap-4">
-          <span class="font-semibold text-white">Is crypto trading risky?</span>
-          <svg class="faq-icon shrink-0 transition-transform" width="18" height="18" fill="none" stroke="#3fe9a6" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        </button>
-        <div class="faq-answer px-6">
-          <p class="text-slate-400 text-sm pb-5">Yes. Cryptocurrency markets can be highly volatile. Always trade responsibly and only invest amounts you can afford to lose.</p>
-        </div>
-      </div>
-
-      <div class="reveal faq-item card rounded-xl overflow-hidden">
-        <button class="faq-q w-full text-left px-6 py-5 flex items-center justify-between gap-4">
-          <span class="font-semibold text-white">Does Trade DXB guarantee profits?</span>
-          <svg class="faq-icon shrink-0 transition-transform" width="18" height="18" fill="none" stroke="#3fe9a6" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        </button>
-        <div class="faq-answer px-6">
-          <p class="text-slate-400 text-sm pb-5">No. Trade DXB does not guarantee profits. Market performance is unpredictable, and all trading involves risk.</p>
-        </div>
-      </div>
-
-      <div class="reveal faq-item card rounded-xl overflow-hidden">
-        <button class="faq-q w-full text-left px-6 py-5 flex items-center justify-between gap-4">
-          <span class="font-semibold text-white">Is Trade DXB suitable for beginners?</span>
-          <svg class="faq-icon shrink-0 transition-transform" width="18" height="18" fill="none" stroke="#3fe9a6" stroke-width="2" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-        </button>
-        <div class="faq-answer px-6">
-          <p class="text-slate-400 text-sm pb-5">Yes. Our educational resources and market insights are designed to help both beginners and experienced traders.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="py-24 px-5 sm:px-8 border-t border-white/5 bg-panel/40">
-  <div class="max-w-6xl mx-auto grid lg:grid-cols-5 gap-12">
-
-    <div class="lg:col-span-2 reveal">
-      <span class="inline-block text-xs font-semibold tracking-widest uppercase text-mint/90 border border-mint/30 rounded-full px-4 py-1.5 mb-5 bg-mint/5">Get In Touch</span>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-5">Have a Question? <span class="glow-text">Contact Us</span></h2>
-      <p class="text-slate-400 leading-relaxed mb-8">
-        Send us your details and our team will get back to you with the market insights and guidance you need to start trading smarter.
-      </p>
-
-      <div class="space-y-5">
-        <div class="flex items-start gap-4">
-          <div class="w-10 h-10 rounded-lg bg-mint/10 flex items-center justify-center shrink-0">
-            <svg width="18" height="18" fill="none" stroke="#3fe9a6" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4z" stroke="none"/><path d="M22 6l-10 7L2 6"/><path d="M2 6h20v12H2z"/></svg>
-          </div>
-          <div>
-            <p class="text-white font-semibold text-sm">Email</p>
-            <p class="text-slate-400 text-sm">support@tradedxb.com</p>
-          </div>
-        </div>
-        <div class="flex items-start gap-4">
-          <div class="w-10 h-10 rounded-lg bg-cyan/10 flex items-center justify-center shrink-0">
-            <svg width="18" height="18" fill="none" stroke="#38c6f4" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg>
-          </div>
-          <div>
-            <p class="text-white font-semibold text-sm">Phone / WhatsApp</p>
-            <p class="text-slate-400 text-sm">+971 50 000 0000</p>
-          </div>
-        </div>
-        <div class="flex items-start gap-4">
-          <div class="w-10 h-10 rounded-lg bg-gold/10 flex items-center justify-center shrink-0">
-            <svg width="18" height="18" fill="none" stroke="#e8c873" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-          </div>
-          <div>
-            <p class="text-white font-semibold text-sm">Location</p>
-            <p class="text-slate-400 text-sm">Dubai, United Arab Emirates</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="lg:col-span-3 reveal card rounded-2xl p-7 sm:p-9">
-      <form id="contactForm" class="space-y-5">
-        <div class="grid sm:grid-cols-2 gap-5">
-          <div>
-            <label class="block text-xs font-semibold text-slate-400 mb-2" for="cf-name">Full Name</label>
-            <input id="cf-name" name="name" type="text" required placeholder="Your name"
-              class="w-full bg-panel2 border border-border rounded-lg px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-mint/50 transition">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-400 mb-2" for="cf-email">Email Address</label>
-            <input id="cf-email" name="email" type="email" required placeholder="you@example.com"
-              class="w-full bg-panel2 border border-border rounded-lg px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-mint/50 transition">
-          </div>
-        </div>
-        <div class="grid sm:grid-cols-2 gap-5">
-          <div>
-            <label class="block text-xs font-semibold text-slate-400 mb-2" for="cf-phone">Phone Number</label>
-            <input id="cf-phone" name="phone" type="tel" placeholder="+971 50 000 0000"
-              class="w-full bg-panel2 border border-border rounded-lg px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-mint/50 transition">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-400 mb-2" for="cf-interest">I'm Interested In</label>
-            <select id="cf-interest" name="interest"
-              class="w-full bg-panel2 border border-border rounded-lg px-4 py-3 text-sm text-white focus:outline-none focus:border-mint/50 transition">
-              <option>Crypto Trading Guidance</option>
-              <option>Technical Analysis</option>
-              <option>Market Research</option>
-              <option>Trading Education</option>
-              <option>Risk Management</option>
-              <option>Other</option>
-            </select>
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-slate-400 mb-2" for="cf-message">Message</label>
-          <textarea id="cf-message" name="message" rows="4" required placeholder="Tell us what you'd like help with..."
-            class="w-full bg-panel2 border border-border rounded-lg px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-mint/50 transition resize-none"></textarea>
-        </div>
-
-        <label class="flex items-start gap-3 text-xs text-slate-500">
-          <input type="checkbox" required class="mt-0.5 accent-[#3fe9a6]">
-          I understand that cryptocurrency trading involves risk and Trade DXB does not guarantee profits.
-        </label>
-
-        <button id="cf-submit-btn" type="submit" class="btn-primary w-full sm:w-auto font-bold px-8 py-4 rounded-full disabled:opacity-60">Send Message</button>
-
-        <p id="cf-success" class="hidden text-mint text-sm font-semibold pt-2">✓ Thank you! Your message has been received — our team will get back to you shortly.</p>
-        <p id="cf-error" class="hidden text-rose-400 text-sm font-semibold pt-2">✗ Something went wrong. Please try again or email us directly at support@tradedxb.com.</p>
-      </form>
-    </div>
-
-  </div>
-</section>
-
-<!-- FINAL CTA -->
-<section id="cta" class="relative py-28 px-5 sm:px-8 border-t border-white/5 overflow-hidden">
-  <div class="glow-blob bg-mint w-[600px] h-[400px] top-0 left-1/2 -translate-x-1/2"></div>
-  <div class="relative max-w-3xl mx-auto text-center reveal">
-    <h2 class="text-3xl sm:text-5xl font-extrabold text-white mb-6">Ready to Start Your <span class="glow-text">Crypto Journey?</span></h2>
-    <p class="text-slate-400 mb-10 max-w-xl mx-auto">
-      Join Trade DXB and gain access to market insights, educational resources, and professional trading guidance designed to help you make informed decisions in the cryptocurrency market.
-    </p>
-    <a href="#top" class="btn-primary inline-flex font-bold px-10 py-4 rounded-full shadow-lg shadow-mint/20">Start Trading Smarter</a>
-    <p class="text-xs text-slate-600 mt-6 max-w-xl mx-auto">Cryptocurrency trading involves risk. Trade DXB provides educational content and market insights only, and does not guarantee profits.</p>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer class="border-t border-white/5 py-12 px-5 sm:px-8">
-  <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6">
-    <a href="#top" class="flex items-center gap-2.5">
-      <svg width="30" height="30" viewBox="0 0 100 100">
-        <polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="none" stroke="url(#hexGrad)" stroke-width="6"/>
-      </svg>
-      <span class="text-lg font-extrabold text-white">Trade<span class="glow-text">DxB</span></span>
-    </a>
-    <p class="text-slate-500 text-sm text-center">© <span id="year"></span> Trade DXB. All rights reserved. Trading involves risk — not financial advice.</p>
-    <div class="flex gap-5 text-slate-400 text-sm font-medium">
-      <a href="#why" class="hover:text-white transition">Why Us</a>
-      <a href="#faq" class="hover:text-white transition">FAQ</a>
-    </div>
-  </div>
-</footer>
-
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  const menuBtn = document.getElementById('menuBtn');
-  const mobileMenu = document.getElementById('mobileMenu');
-  const iconOpen = document.getElementById('iconOpen');
-  const iconClose = document.getElementById('iconClose');
-  menuBtn.addEventListener('click', () => {
-    mobileMenu.classList.toggle('hidden');
-    iconOpen.classList.toggle('hidden');
-    iconClose.classList.toggle('hidden');
-  });
-  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-    mobileMenu.classList.add('hidden');
-    iconOpen.classList.remove('hidden');
-    iconClose.classList.add('hidden');
-  }));
-
-  document.querySelectorAll('.faq-item').forEach(item => {
-    const btn = item.querySelector('.faq-q');
-    const answer = item.querySelector('.faq-answer');
-    const icon = item.querySelector('.faq-icon');
-    btn.addEventListener('click', () => {
-      const isOpen = answer.style.maxHeight && answer.style.maxHeight !== '0px';
-      document.querySelectorAll('.faq-answer').forEach(a => a.style.maxHeight = '0px');
-      document.querySelectorAll('.faq-icon').forEach(i => i.style.transform = 'rotate(0deg)');
-      if (!isOpen) {
-        answer.style.maxHeight = answer.scrollHeight + 'px';
-        icon.style.transform = 'rotate(45deg)';
-      }
-    });
-  });
-
-  // Replace FORMSPREE_ENDPOINT with your own form endpoint from https://formspree.io
-  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/YOUR_FORM_ID';
-
-  const contactForm = document.getElementById('contactForm');
-  const cfSuccess = document.getElementById('cf-success');
-  const cfError = document.getElementById('cf-error');
-  const cfSubmitBtn = document.getElementById('cf-submit-btn');
-
-  contactForm.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    cfSuccess.classList.add('hidden');
-    cfError.classList.add('hidden');
-    cfSubmitBtn.disabled = true;
-    cfSubmitBtn.textContent = 'Sending...';
-
-    try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: new FormData(contactForm),
-      });
-      if (!res.ok) throw new Error('Request failed');
-      cfSuccess.classList.remove('hidden');
-      contactForm.reset();
-    } catch (err) {
-      cfError.classList.remove('hidden');
-    } finally {
-      cfSubmitBtn.disabled = false;
-      cfSubmitBtn.textContent = 'Send Message';
-      cfSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-  });
-
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        observer.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-</script>
+</div>
 
 </body>
 </html>
